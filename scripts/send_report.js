@@ -97,6 +97,18 @@ if (_rCount > 0) {
     if (_single) WHAPI_RECIPIENTS.push(_single);
 }
 
+// Stock report ("CEK STOK BARANG") recipients: STOCK_TO_1..N (set STOCK_TO_COUNT).
+// Falls back to the daily-sales recipients (WHAPI_RECIPIENTS) when not set.
+var STOCK_RECIPIENTS = [];
+var _sCount = parseInt(env("STOCK_TO_COUNT") || "0");
+if (_sCount > 0) {
+    for (var _si = 1; _si <= _sCount; _si++) {
+        var _snum = env("STOCK_TO_" + _si);
+        if (_snum) STOCK_RECIPIENTS.push(_snum);
+    }
+}
+if (STOCK_RECIPIENTS.length === 0) STOCK_RECIPIENTS = WHAPI_RECIPIENTS;
+
 // ---- Logging ----
 var logPath = SCRIPT_DIR + "\\report_log.txt";
 
@@ -592,19 +604,19 @@ function runStockReport() {
 
     if (DEBUG) { log("DEBUG: WhatsApp SKIPPED. Message:\n" + msg); return; }
     if (STOCK_NO_WA) { log("STOCK_NO_WA=1: data uploaded to GitHub, WhatsApp skipped."); return; }
-    if (WHAPI_RECIPIENTS.length === 0) { log("No WhatsApp recipients configured; data uploaded only."); return; }
+    if (STOCK_RECIPIENTS.length === 0) { log("No stock WhatsApp recipients configured; data uploaded only."); return; }
 
     var anyOk = false;
-    for (var ri = 0; ri < WHAPI_RECIPIENTS.length; ri++) {
+    for (var ri = 0; ri < STOCK_RECIPIENTS.length; ri++) {
         var sent = false, lastErr = "";
         for (var a = 1; a <= 3 && !sent; a++) {
             try {
-                var resp = sendWhatsapp(msg, WHAPI_RECIPIENTS[ri]);
-                log("Sent to " + WHAPI_RECIPIENTS[ri] + " [" + (ri + 1) + "/" + WHAPI_RECIPIENTS.length + "] (attempt " + a + "). " + String(resp).substring(0, 60));
+                var resp = sendWhatsapp(msg, STOCK_RECIPIENTS[ri]);
+                log("Sent to " + STOCK_RECIPIENTS[ri] + " [" + (ri + 1) + "/" + STOCK_RECIPIENTS.length + "] (attempt " + a + "). " + String(resp).substring(0, 60));
                 sent = true; anyOk = true;
             } catch (eS) { lastErr = eS.message; log("Send failed (attempt " + a + "/3): " + eS.message); if (a < 3) WScript.Sleep(5000); }
         }
-        if (!sent) log("GAVE UP sending to " + WHAPI_RECIPIENTS[ri] + ": " + lastErr);
+        if (!sent) log("GAVE UP sending to " + STOCK_RECIPIENTS[ri] + ": " + lastErr);
     }
     if (TG_TOKEN && TG_CHAT && (!anyOk || TG_ALWAYS === "1")) {
         try { sendTelegram(msg); log("Sent via Telegram."); } catch (eTg) { log("Telegram failed: " + eTg.message); }
