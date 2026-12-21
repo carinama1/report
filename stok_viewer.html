@@ -179,8 +179,11 @@
   }
   var sws=document.querySelectorAll('.sw');
   for(var si=0;si<sws.length;si++){ (function(b){ b.addEventListener('click',function(){ loadStore(parseInt(b.getAttribute('data-store'),10)); }); })(sws[si]); }
-  var mm=/[?&]url=([^&#]+)/.exec(location.search), start=0;
-  if(mm){ var u=decodeURIComponent(mm[1]); for(var j=0;j<STORES.length;j++){ if(u.indexOf(STORES[j].url)>=0){ start=j; break; } } }
+  var start=0;
+  var sp=/[?&]store=([^&#]+)/i.exec(location.search);
+  var key=sp?decodeURIComponent(sp[1]).toLowerCase():((location.hash||'').replace(/^#/,'').toLowerCase());
+  if(key){ if(key==='1'||key.indexOf('bale')>=0){start=1;} else if(key==='0'||key.indexOf('plos')>=0){start=0;} }
+  else{ var mm=/[?&]url=([^&#]+)/.exec(location.search); if(mm){ var u=decodeURIComponent(mm[1]); for(var j=0;j<STORES.length;j++){ if(u.indexOf(STORES[j].url)>=0){ start=j; break; } } } }
   loadStore(start);
 })();
 </script>
