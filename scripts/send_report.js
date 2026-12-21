@@ -593,7 +593,8 @@ function runStockReport() {
 
     var rawUrl = uploadToGitHub(jsonOut, "stok.json");
     if (!rawUrl) throw new Error("GitHub upload failed (set GH_OWNER/GH_REPO/GH_TOKEN in config.bat)");
-    var viewerUrl = STOK_VIEWER_URL + "?url=" + rawUrl;
+    var storeKey = (/ploso/i.test(namaToko)) ? "ploso" : "baleharjo";
+    var viewerUrl = STOK_VIEWER_URL + "?store=" + storeKey;
     log("Uploaded: " + rawUrl);
     log("Viewer : " + viewerUrl);
 
