@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Panduan Laporan Stok — Toko Baleharjo</title>
+<meta name="claude:search" content="Panduan langkah demi langkah berbahasa Indonesia untuk admin Toko Baleharjo mengaktifkan laporan stok WhatsApp. Dua cara: (1) download file setup .bat lalu klik dua kali dan klik Yes, atau (2) ketik satu baris perintah manual di PowerShell administrator. Bergambar dengan kotak sorot tombol dan cek hasil sent:true. Tutorial IT sederhana untuk orang non-teknis.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #eef2f6; color: #0f172a; line-height: 1.55; padding: 0 0 60px; }
+  .wrap { max-width: 620px; margin: 0 auto; padding: 0 14px; }
+  header { background: linear-gradient(135deg, #128C7E, #25D366); color: #fff;
+    padding: 30px 14px 26px; text-align: center; }
+  header h1 { font-size: 26px; font-weight: 800; letter-spacing: -.3px; }
+  header p { font-size: 16px; opacity: .95; margin-top: 6px; }
+  .badge-store { display: inline-block; margin-top: 14px; background: rgba(255,255,255,.2);
+    border: 2px solid rgba(255,255,255,.6); border-radius: 999px; padding: 6px 16px;
+    font-weight: 700; font-size: 15px; }
+  .note { background: #fff8e1; border: 2px solid #f6c445; border-radius: 16px;
+    padding: 16px 18px; margin: 20px 0; font-size: 16px; }
+  .note b { color: #b45309; }
+  .sect-title { font-size: 22px; font-weight: 800; margin: 28px 4px 6px;
+    display:flex; align-items:center; gap:10px; }
+  .pill { font-size: 13px; font-weight: 800; color:#fff; background:#2563eb;
+    border-radius: 999px; padding: 4px 12px; }
+  .pill.green { background:#16a34a; }
+  .sub { margin: 0 4px 10px; color:#475569; font-size:15px; }
+  .step { background: #fff; border-radius: 20px; padding: 20px 18px 22px; margin: 16px 0;
+    box-shadow: 0 4px 16px rgba(15,23,42,.08); }
+  .step-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .num { flex: none; width: 46px; height: 46px; border-radius: 50%; background: #128C7E;
+    color: #fff; font-size: 24px; font-weight: 800; display: flex; align-items: center;
+    justify-content: center; }
+  .num.blue { background:#2563eb; }
+  .step h2 { font-size: 20px; font-weight: 800; }
+  .step p { font-size: 17px; margin-top: 2px; }
+  .big { font-size: 18px; }
+  .kbd { display: inline-block; background: #0f172a; color: #fff; font-weight: 700;
+    border-radius: 8px; padding: 2px 12px; font-size: 17px; letter-spacing: .5px; }
+  .type-box { display: inline-block; background: #f1f5f9; border: 2px dashed #94a3b8;
+    border-radius: 10px; padding: 6px 16px; font-size: 20px; font-weight: 800;
+    font-family: "Consolas", monospace; color: #0f172a; margin-top: 6px; }
+  svg { width: 100%; height: auto; display: block; margin-top: 12px; border-radius: 14px;
+    border: 1px solid #e2e8f0; background:#f8fafc; }
+  .dl-btn { display:block; text-decoration:none; text-align:center; margin-top: 14px;
+    background:#2563eb; color:#fff; border-radius: 16px; padding: 20px; font-size: 21px;
+    font-weight: 800; box-shadow: 0 4px 0 #1e40af; }
+  .dl-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #1e40af; }
+  .cmd-wrap { margin-top: 14px; }
+  .cmd { background: #0b1220; color: #7CFC9B; font-family: "Consolas", monospace;
+    font-size: 13px; padding: 14px; border-radius: 12px; word-break: break-all;
+    user-select: all; -webkit-user-select: all; border: 1px solid #1e293b; }
+  .copy-btn { width: 100%; margin-top: 12px; background: #25D366; color: #053321;
+    border: none; border-radius: 14px; padding: 18px; font-size: 20px; font-weight: 800;
+    cursor: pointer; box-shadow: 0 4px 0 #0f9b45; transition: transform .05s; }
+  .copy-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #0f9b45; }
+  .copy-btn.done { background: #0f9b45; color: #fff; }
+  .success { background: #ecfdf5; border: 2px solid #34d399; border-radius: 16px;
+    padding: 16px 18px; margin-top: 10px; font-size: 16px; }
+  .success b { color: #047857; }
+  .tag { display:inline-block; background:#128C7E; color:#fff; font-size:13px;
+    font-weight:700; padding:3px 10px; border-radius:999px; margin-bottom:6px;}
+  .fail { background: #fef2f2; border: 2px solid #f87171; border-radius: 16px;
+    padding: 14px 18px; margin: 20px 0; font-size: 15px; }
+  .fail b { color: #b91c1c; }
+  details { background:#fff; border-radius:18px; margin-top:12px; padding: 4px 4px;
+    box-shadow: 0 4px 16px rgba(15,23,42,.08); }
+  summary { font-size:18px; font-weight:800; padding:16px 16px; cursor:pointer; color:#334155; }
+  .inner { padding: 0 14px 14px; }
+  footer { text-align:center; color:#64748b; font-size:14px; margin-top:26px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>📦 Panduan Laporan Stok</h1>
+  <p>Toko Baleharjo — kirim laporan stok ke WhatsApp</p>
+  <div class="badge-store">Cukup sekali setup ✅</div>
+</header>
+
+<div class="wrap">
+
+  <div class="note">
+    🖥️ <b>Dikerjakan di KOMPUTER / LAPTOP KASIR</b> Toko Baleharjo (yang biasa dipakai untuk iPos).
+    Buka halaman ini <b>di komputer itu</b>. Santai, tinggal ikuti gambar.
+    Kalau bingung, foto layar lalu kirim ke bos.
+  </div>
+
+  <!-- ============ CARA 1 ============ -->
+  <div class="sect-title"><span class="pill green">CARA 1</span> Download &amp; Klik (paling mudah)</div>
+  <p class="sub">Tidak perlu mengetik. Download satu file, klik 2 kali, selesai.</p>
+
+  <!-- A1 -->
+  <div class="step">
+    <div class="step-head"><div class="num blue">1</div><h2>Download filenya</h2></div>
+    <p class="big">Klik tombol biru ini. File <b>SetupLaporanStok</b> akan terunduh.</p>
+    <a class="dl-btn" href="baleharjo_setup.bat" download="SetupLaporanStok-Baleharjo.bat">⬇️ DOWNLOAD FILE SETUP</a>
+  </div>
+
+  <!-- A2 -->
+  <div class="step">
+    <div class="step-head"><div class="num blue">2</div><h2>Klik 2 kali filenya</h2></div>
+    <p class="big">Buka file yang baru terunduh (biasanya muncul di bawah layar browser,
+      atau di folder <b>Downloads / Unduhan</b>). <b>Klik 2 kali.</b></p>
+    <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="600" height="300" fill="#e5e9ee"/>
+      <rect x="0" y="244" width="600" height="56" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+      <!-- download chip bottom-left (browser) -->
+      <rect x="18" y="256" width="200" height="34" rx="8" fill="#fff" stroke="#ef4444" stroke-width="4"/>
+      <rect x="28" y="263" width="20" height="20" rx="4" fill="#2563eb"/>
+      <text x="56" y="279" font-size="14" font-weight="700" fill="#0f172a">SetupLaporanStok.bat</text>
+      <!-- big file icon -->
+      <g transform="translate(250,70)">
+        <rect x="0" y="0" width="100" height="120" rx="10" fill="#fff" stroke="#2563eb" stroke-width="4"/>
+        <rect x="0" y="0" width="100" height="30" rx="10" fill="#2563eb"/>
+        <text x="50" y="22" font-size="15" font-weight="800" fill="#fff" text-anchor="middle">.bat</text>
+        <text x="50" y="80" font-size="34" text-anchor="middle">🖱️</text>
+        <text x="50" y="108" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">klik 2x</text>
+      </g>
+      <rect x="236" y="56" width="128" height="148" rx="12" fill="none" stroke="#ef4444" stroke-width="5"/>
+    </svg>
+  </div>
+
+  <!-- A3 -->
+  <div class="step">
+    <div class="step-head"><div class="num blue">3</div><h2>Kalau ada peringatan → Run</h2></div>
+    <p class="big">Windows mungkin bertanya. Klik <b>“Run”</b> / <b>“Jalankan”</b>.</p>
+    <p style="margin-top:8px">💡 Kalau tertulis <i>“Windows protected your PC”</i>:
+      klik <b>“More info”</b> dulu, baru muncul tombol <b>“Run anyway”</b> — klik itu.</p>
+    <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="600" height="300" fill="#1e293b"/>
+      <rect x="90" y="54" width="420" height="192" rx="12" fill="#fff"/>
+      <text x="300" y="100" font-size="18" font-weight="800" fill="#0f172a" text-anchor="middle">Open File - Security Warning</text>
+      <text x="300" y="140" font-size="15" fill="#334155" text-anchor="middle">Do you want to run this file?</text>
+      <!-- Run highlighted -->
+      <rect x="150" y="176" width="130" height="46" rx="9" fill="#e2e8f0" stroke="#ef4444" stroke-width="5"/>
+      <text x="215" y="206" font-size="19" font-weight="800" fill="#0f172a" text-anchor="middle">Run</text>
+      <rect x="300" y="176" width="130" height="46" rx="9" fill="#e2e8f0"/>
+      <text x="365" y="206" font-size="19" font-weight="700" fill="#64748b" text-anchor="middle">Cancel</text>
+    </svg>
+  </div>
+
+  <!-- A4 -->
+  <div class="step">
+    <div class="step-head"><div class="num blue">4</div><h2>Klik “Yes”</h2></div>
+    <p class="big">Muncul kotak biru minta izin. Klik <b>“Yes”</b> (atau “Ya”).</p>
+    <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="600" height="300" fill="#1e293b"/>
+      <rect x="110" y="44" width="380" height="200" rx="14" fill="#ffffff"/>
+      <rect x="110" y="44" width="380" height="56" rx="14" fill="#0b63ce"/>
+      <text x="300" y="79" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">User Account Control</text>
+      <text x="300" y="138" font-size="16" fill="#0f172a" text-anchor="middle">Izinkan aplikasi ini membuat</text>
+      <text x="300" y="160" font-size="16" fill="#0f172a" text-anchor="middle">perubahan pada perangkat?</text>
+      <rect x="150" y="186" width="140" height="46" rx="10" fill="#0b63ce" stroke="#ef4444" stroke-width="5"/>
+      <text x="220" y="216" font-size="20" font-weight="800" fill="#fff" text-anchor="middle">Yes</text>
+      <rect x="310" y="186" width="140" height="46" rx="10" fill="#e2e8f0"/>
+      <text x="380" y="216" font-size="20" font-weight="700" fill="#64748b" text-anchor="middle">No</text>
+    </svg>
+  </div>
+
+  <!-- A5 / success -->
+  <div class="step">
+    <div class="step-head"><div class="num blue">5</div><h2>Selesai — cek hasilnya</h2></div>
+    <p class="big">Tunggu ±1 menit. Muncul layar hitam. Kalau ada tulisan <b>hijau</b> ini, <b>BERHASIL</b>:</p>
+    <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="600" height="300" fill="#0b1220" rx="12"/>
+      <text x="24" y="50" font-size="15" fill="#67e8f9" font-family="Consolas,monospace">=== SELESAI ===</text>
+      <text x="24" y="92" font-size="15" fill="#7CFC9B" font-family="Consolas,monospace">Sent to 6283845211126 ... sent:true</text>
+      <text x="24" y="120" font-size="15" fill="#7CFC9B" font-family="Consolas,monospace">Sent to 6287851550621 ... sent:true</text>
+      <rect x="14" y="70" width="572" height="64" rx="10" fill="none" stroke="#34d399" stroke-width="4"/>
+      <text x="24" y="175" font-size="15" fill="#fef08a" font-family="Consolas,monospace">&gt;&gt; Screenshot layar ini, kirim ke bos. &lt;&lt;</text>
+      <text x="300" y="245" font-size="30" text-anchor="middle">✅ 📲</text>
+    </svg>
+    <div class="success" style="margin-top:14px">
+      <span class="tag">PENTING</span><br>
+      📸 <b>Screenshot / foto layar hitam</b> tadi, lalu <b>kirim ke bos lewat WhatsApp</b> untuk dicek.
+    </div>
+  </div>
+
+  <div class="fail">
+    ⚠️ <b>Kalau ada tulisan MERAH</b> atau tidak muncul “sent:true”, <b>jangan panik</b>.
+    Foto layarnya dan kirim ke bos. Tidak ada yang rusak.
+  </div>
+
+  <!-- ============ CARA 2 ============ -->
+  <div class="sect-title"><span class="pill">CARA 2</span> Ketik manual (cadangan)</div>
+  <p class="sub">Pakai cara ini kalau Cara 1 gagal.</p>
+
+  <details>
+    <summary>👉 Ketuk di sini untuk buka langkah Cara 2</summary>
+    <div class="inner">
+
+      <div class="step">
+        <div class="step-head"><div class="num">1</div><h2>Buka tombol Windows</h2></div>
+        <p class="big">Pojok <b>KIRI BAWAH</b> layar, klik tombol <b>Windows (Start)</b>.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="num">2</div><h2>Ketik: powershell</h2></div>
+        <div class="type-box">powershell</div>
+        <p class="big" style="margin-top:8px">Muncul <b>“Windows PowerShell”</b>.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="num">3</div><h2>Run as administrator</h2></div>
+        <p class="big">Klik <b>KANAN</b> pada “Windows PowerShell” → klik
+          <b>“Run as administrator”</b>. Lalu klik <b>“Yes”</b>.</p>
+        <svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="600" height="240" fill="#e5e9ee"/>
+          <rect x="120" y="20" width="340" height="180" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+          <text x="146" y="58" font-size="17" fill="#334155">Open</text>
+          <rect x="130" y="74" width="320" height="44" rx="9" fill="#e0f2f1" stroke="#ef4444" stroke-width="5"/>
+          <text x="146" y="103" font-size="17" font-weight="800" fill="#0b4f45">🛡️ Run as administrator</text>
+          <text x="146" y="150" font-size="17" fill="#334155">Open file location</text>
+          <text x="146" y="186" font-size="17" fill="#334155">Pin to Start</text>
+        </svg>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="num">4</div><h2>Salin perintah ini</h2></div>
+        <p class="big">Klik tombol hijau untuk <b>menyalin</b>.</p>
+        <div class="cmd-wrap">
+          <div class="cmd" id="cmd">[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; irm https://raw.githubusercontent.com/carinama1/report/main/scripts/baleharjo_setup.ps1 | iex</div>
+          <button class="copy-btn" id="copyBtn">📋 SALIN PERINTAH</button>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="num">5</div><h2>Tempel &amp; Enter</h2></div>
+        <p class="big">Di layar hitam PowerShell: klik <b>KANAN satu kali</b> (otomatis menempel),
+          lalu tekan <span class="kbd">ENTER</span>.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="num">6</div><h2>Cek hasil &amp; screenshot</h2></div>
+        <p class="big">Tunggu ±1 menit. Kalau muncul <b>“sent:true”</b> hijau dua kali → <b>BERHASIL</b>.
+          Screenshot, kirim ke bos.</p>
+      </div>
+
+    </div>
+  </details>
+
+  <footer>Panduan internal Toko Baleharjo · Laporan Stok WhatsApp</footer>
+</div>
+
+<script>
+  const btn = document.getElementById('copyBtn');
+  const cmdEl = document.getElementById('cmd');
+  if (btn && cmdEl) {
+    const cmd = cmdEl.textContent;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(cmd);
+        btn.textContent = '✓ TERSALIN! Lanjut langkah 5';
+        btn.classList.add('done');
+        setTimeout(() => { btn.textContent = '📋 SALIN PERINTAH'; btn.classList.remove('done'); }, 4000);
+      } catch (e) {
+        const r = document.createRange();
+        r.selectNodeContents(cmdEl);
+        const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        btn.textContent = 'Tahan teks di atas → Copy';
+      }
+    });
+  }
+</script>
+</body>
+</html>
