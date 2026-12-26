@@ -607,6 +607,16 @@ function runStockReport() {
     if (STOCK_NO_WA) { log("STOCK_NO_WA=1: data uploaded to GitHub, WhatsApp skipped."); return; }
     if (STOCK_RECIPIENTS.length === 0) { log("No stock WhatsApp recipients configured; data uploaded only."); return; }
 
+    // Weekly gate: only SEND the WhatsApp message once a week, on the configured day.
+    // stok.json was already uploaded to GitHub above, so the viewer link stays fresh every day.
+    // Override via config.bat: STOCK_DAY=0..6 (0=Minggu/Sun .. 6=Sabtu/Sat); STOCK_DAILY=1 forces daily.
+    var _dayNames = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+    var _sendDay = parseInt(env("STOCK_DAY"), 10); if (isNaN(_sendDay) || _sendDay < 0 || _sendDay > 6) _sendDay = 1;
+    if (env("STOCK_DAILY") !== "1" && now.getDay() !== _sendDay) {
+        log("Weekly mode: today is " + _dayNames[now.getDay()] + ", report day is " + _dayNames[_sendDay] + ". Data uploaded to GitHub; WhatsApp skipped.");
+        return;
+    }
+
     var anyOk = false;
     for (var ri = 0; ri < STOCK_RECIPIENTS.length; ri++) {
         var sent = false, lastErr = "";
